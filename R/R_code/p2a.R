@@ -1,0 +1,41 @@
+revenue <- c(145000, 132000, 158000, 142000, 170000, 165000, 180000, 175000, 160000, 155000, 168000, 182000)
+expenses <- c(120000, 118000, 130000, 125000, 145000, 140000, 150000, 148000, 138000, 140000, 142000, 150000)
+tax_rate <- 0.30
+profit <- round(revenue - expenses, 2)
+
+profit_after_tax <- round(profit - profit * tax_rate, 2)
+profit_margin <- profit_after_tax / revenue * 100
+mean_profit <- mean(profit_after_tax)
+good_months <- profit_after_tax > mean_profit
+bad_months <- profit_after_tax < mean_profit
+best_month <- profit_after_tax == max(profit_after_tax)
+worst_month <- profit_after_tax == min(profit_after_tax)
+
+revenue_k <- round(revenue / 1000)
+expenses_k <- round(expenses / 1000)
+profit_k <- round(profit / 1000)
+profit_after_tax_k <- round(profit_after_tax / 1000)
+profit_margin_percent <- round(profit_margin)
+cat("Revenue (k):\n")
+print(revenue_k)
+cat("Expenses (k):\n")
+print(expenses_k)
+cat("Profit (k):\n")
+print(profit_k)
+cat("Profit After Tax (k):\n")
+print(profit_after_tax_k)
+cat("Profit Margin (%):\n")
+print(profit_margin_percent)
+cat("Good Months:\n")
+print(good_months)
+cat("Bad Months:\n")
+print(bad_months)
+cat("Best Month:\n")
+print(best_month)
+cat("Worst Month:\n")
+print(worst_month)
+
+financial_data <- data.frame(Revenue = revenue, Expenses = expenses, Profit = profit, Profit_After_Tax = profit_after_tax, Profit_Margin = round(profit_margin, 2), Good_Month = good_months, Bad_Month = bad_months, Best_Month = best_month, Worst_Month = worst_month)
+print(financial_data)
+write.csv(financial_data, "Financial_Statement.csv", row.names = FALSE)
+cat("CSV file Financial_Statement.csv has been created successfully.\n")
